@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ✏️ EDIT: your name + a one-line description (shows in Google results & link previews) -->
-  <title>Your Name</title>
-  <meta name="description" content="Your Name — PhD student / researcher working on ...">
-  <meta property="og:title" content="Your Name">
-  <meta property="og:description" content="Personal website of Your Name">
+  <title>Han-Jun Ko</title>
+  <meta name="description" content="Han-Jun Ko — EE undergraduate at National Taiwan University working on vision-language models, physical reasoning, and embodied AI.">
+  <meta property="og:title" content="Han-Jun Ko">
+  <meta property="og:description" content="Personal website of Han-Jun Ko">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -89,7 +88,7 @@
     .item ul{padding-left:18px}
 
     /* Projects */
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
     .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
     .proj:hover{box-shadow:0 8px 28px rgba(0,0,0,.07);transform:translateY(-2px)}
     .proj .thumb{border-radius:0}
@@ -106,6 +105,18 @@
       .resume{grid-template-columns:1fr}
     }
     @media (max-width:640px){ .pub{grid-template-columns:1fr} main{padding-top:64px} }
+      .proj{border-top:3px solid var(--accent)}
+    .proj ul,.exp ul{padding-left:18px;margin-top:4px}
+    .proj li,.exp li{font-size:.9rem;color:var(--muted);margin-bottom:4px}
+    .metric{color:var(--text);font-weight:600}
+    .exp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:16px}
+    .exp-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+    .exp-head h3{margin:0}
+    .exp .who{color:var(--muted);font-size:.92rem;margin:2px 0 6px}
+    .skills{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;font-size:.95rem}
+    .skills dt{font-weight:600}
+    .skills dd{color:var(--muted)}
+    @media (max-width:640px){.skills{grid-template-columns:1fr}.skills dd{margin-bottom:8px}}
   </style>
 </head>
 <body>
@@ -114,24 +125,21 @@
 
 <!-- =================== SIDEBAR =================== -->
 <aside class="sidebar">
-  <!-- ✏️ EDIT: put your photo at images/profile.jpg -->
-  <img class="avatar" src="images/profile.jpg" alt="Portrait of Your Name" onerror="this.src='https://api.dicebear.com/9.x/initials/svg?seed=YN&backgroundColor=149ddd'">
-  <h1>Your Name</h1>
-  <div class="role">PhD Student · Your University</div>
+  <!-- Put your photo at images/profile.jpg (square works best) -->
+  <img class="avatar" src="images/profile.jpg" alt="Portrait of Han-Jun Ko" onerror="this.onerror=null;this.src='https://api.dicebear.com/9.x/initials/svg?seed=HK&backgroundColor=149ddd'">
+  <h1>Han-Jun Ko</h1>
+  <div class="role">EE Undergraduate · National Taiwan University</div>
 
-  <!-- ✏️ EDIT: your links (delete any you don't need) -->
   <div class="socials">
-    <a href="https://github.com/your-username" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
-    <a href="https://www.linkedin.com/in/your-id" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
-    <a href="https://scholar.google.com/citations?user=XXXX" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.8 3.9A7 7 0 0 1 12 10a7 7 0 0 1 7.2 3.4L24 9.5 12 0z"/></svg></a>
-    <a href="files/CV.pdf" title="CV" aria-label="CV"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg></a>
-    <a href="mailto:you@example.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+    <a href="https://github.com/hjko0530" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a href="mailto:hjkenko93@gmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
   </div>
 
   <nav>
     <a href="#about" class="active">About</a>
     <a href="#publications">Publications</a>
-    <a href="#resume">Resume</a>
+    <a href="#research">Research</a>
+    <a href="#experience">Education &amp; Work</a>
     <a href="#projects">Projects</a>
   </nav>
   <div class="side-foot">Last updated: Nov 2026</div>
@@ -142,27 +150,29 @@
   <section id="about">
     <h2>About Me</h2>
     <div class="hero">
-      <p class="tagline">“A one-line statement of what drives your research.”</p>
-      <!-- ✏️ EDIT: your bio -->
-      <p>Hi! I'm <b>Your Name</b>, a PhD student in Computer Science at <a href="#">Your University</a>, advised by <a href="#">Prof. Advisor Name</a>. My research focuses on <b>topic A</b> and <b>topic B</b>, with the goal of ...</p>
-      <p>Previously, I received my M.S. / B.S. from <a href="#">Previous University</a>, where I worked with <a href="#">Prof. Name</a> on ... I have also interned at <a href="#">Company / Lab</a>.</p>
-      <p><b>I'm always open to collaborations — feel free to reach out by email!</b></p>
+      <p class="tagline">“Teaching vision-language models to reason about the physical world, and act on it.”</p>
+      <p>Hi! I'm <b>Han-Jun Ko</b>, a senior undergraduate in <b>Electrical Engineering</b> at <a href="https://www.ntu.edu.tw/english/">National Taiwan University</a> (graduating Dec 2026). My research focuses on <b>vision-language models (VLMs)</b> for <b>physical reasoning</b> and <b>embodied decision-making</b>: making their reasoning grounded in what they actually see, and aligned with the actions they take.</p>
+      <p>I work with <a href="https://vllab.ee.ntu.edu.tw/">Prof. Yu-Chiang Frank Wang</a> at the NTU Vision and Learning Lab, where I proposed <b>VAORA</b> (<a href="https://vaora-proj.github.io/">project page</a> · <a href="https://arxiv.org/abs/2607.06522">arXiv</a>), an RL reward framework that aligns VLM reasoning with physical action outcomes. In summer 2026 I worked with <a href="https://ics.uci.edu/~harris/">Prof. Ian Harris</a> at UC Irvine on mitigating VLM hallucination through activation steering. Before that, I studied imitation learning under partial observability with <a href="https://shaohua0116.github.io">Prof. Shao-Hua Sun</a> at the NTU Robot Learning Lab.</p>
+      <p><b>I'm always open to collaborations. Feel free to reach out by <a href="mailto:hjkenko93@gmail.com">email</a>!</b></p>
 
       <h3 style="margin-top:10px">Research Interests</h3>
       <div class="tags">
-        <span class="tag">Multimodal LLMs</span>
-        <span class="tag">Video Understanding</span>
-        <span class="tag">Robot Learning</span>
-        <span class="tag">Diffusion Models</span>
-        <span class="tag">Continual Learning</span>
+        <span class="tag">VLM / VLA Reasoning</span>
+        <span class="tag">Embodied AI &amp; Robotics</span>
+        <span class="tag">World Models</span>
+        <span class="tag">Reinforcement Learning</span>
+        <span class="tag">4D Scene Reconstruction</span>
+        <span class="tag">VLM Hallucination</span>
       </div>
 
       <div class="news">
         <h3>News</h3>
         <ul>
-          <li><time>2026.09</time><span>One paper accepted to <b>Conference 2026</b>! 🎉</span></li>
-          <li><time>2026.06</time><span>Started an internship at <b>Company</b>.</span></li>
-          <li><time>2025.08</time><span>Joined <b>Your University</b> as a PhD student.</span></li>
+          <li><time>2026.07</time><span><b>VAORA</b> is out on <a href="https://arxiv.org/abs/2607.06522">arXiv</a> and appears at the <b>ICML 2026 RLxF Workshop</b> in Seoul! See the <a href="https://vaora-proj.github.io/">project page</a>.</span></li>
+          <li><time>2026.06</time><span>Started a summer research project at <b>UC Irvine</b> with Prof. Ian Harris.</span></li>
+          <li><time>2025.09</time><span>Serving as a TA for <b>Deep Learning in Computer Vision</b> at NTU.</span></li>
+          <li><time>2025.06</time><span>Joined the Data Science Team at <b>Lasertec Corporation</b> as an intern.</span></li>
+          <li><time>2025.01</time><span>Joined the <b>NTU Vision and Learning Lab</b>.</span></li>
         </ul>
       </div>
     </div>
@@ -173,96 +183,111 @@
     <h2>Publications</h2>
     <p style="color:var(--muted);font-size:.9rem;margin-bottom:18px">* equal contribution</p>
 
-    <!-- ✏️ Copy this <article> block once per paper. Thumbnails go in images/ -->
     <article class="pub">
-      <div class="thumb"><img src="images/pub1.png" alt="Overview figure of Paper Title One" onerror="this.remove()"><span class="venue">NeurIPS 2026</span></div>
+      <div class="thumb"><img src="https://tousakanagio.github.io/assets/img/vaora.png" alt="Overview figure of the VAORA framework" onerror="this.remove()"><span class="venue">ICML 2026 Workshop</span></div>
       <div>
-        <h3>Paper Title One: A Descriptive Subtitle</h3>
-        <div class="authors"><b>Your Name</b>*, Coauthor A*, Coauthor B, Advisor Name</div>
-        <div class="meta">Conference on Neural Information Processing Systems (NeurIPS), 2026</div>
-        <div class="links"><a href="#">Project Page</a><a href="#">arXiv</a><a href="#">Code</a><a href="#">BibTeX</a></div>
-      </div>
-    </article>
-
-    <article class="pub">
-      <div class="thumb"><img src="images/pub2.png" alt="Overview figure of Paper Title Two" onerror="this.remove()"><span class="venue">CVPR 2026</span></div>
-      <div>
-        <h3>Paper Title Two</h3>
-        <div class="authors">Coauthor A, <b>Your Name</b>, Advisor Name</div>
-        <div class="meta">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</div>
-        <div class="links"><a href="#">Project Page</a><a href="#">arXiv</a><a href="#">Code</a></div>
-      </div>
-    </article>
-
-    <article class="pub">
-      <div class="thumb"><img src="images/pub3.png" alt="Overview figure of Paper Title Three" onerror="this.remove()"><span class="venue">Preprint</span></div>
-      <div>
-        <h3>Paper Title Three</h3>
-        <div class="authors"><b>Your Name</b>, Coauthor A</div>
-        <div class="meta">Under review, 2026</div>
-        <div class="links"><a href="#">arXiv</a><a href="#">OpenReview</a></div>
+        <h3>Bridging Physical Reasoning and Task Generalization via Visual Action Outcome Reasoning Alignment</h3>
+        <div class="authors"><b>Han-Jun Ko</b>*, Jr-Jen Chen*, Haobo Yuan, Hsin-Ying Lee, Tiancheng Shen, Ming-Hsuan Yang, Yu-Chiang Frank Wang</div>
+        <div class="meta">ICML 2026 Workshop on Reinforcement Learning from World Feedback (RLxF), Seoul, Korea</div>
+        <div class="links"><a href="https://vaora-proj.github.io/">Project Page</a><a href="https://arxiv.org/abs/2607.06522">arXiv</a><a href="https://github.com/vaora-proj/VAORA">Code</a></div>
       </div>
     </article>
   </section>
 
-  <!-- =================== RESUME =================== -->
-  <section id="resume">
-    <h2>Resume</h2>
+  <!-- =================== RESEARCH EXPERIENCE =================== -->
+  <section id="research">
+    <h2>Research Experience</h2>
+
+    <div class="exp">
+      <div class="exp-head"><h3>NTU Vision and Learning Lab</h3><span class="date">Jan 2025 – Present</span></div>
+      <div class="who">Advisor: <a href="https://vllab.ee.ntu.edu.tw/">Prof. Yu-Chiang Frank Wang</a> · National Taiwan University</div>
+      <ul>
+        <li>Tackled two limitations that keep VLMs from generalizing to unseen tasks: hallucinated reasoning, and misalignment between reasoning and executed actions.</li>
+        <li>Proposed <b>VAORA</b>, an RL reward framework that aligns VLM reasoning with the initial scene and post-action physical outcomes, trained on Qwen3-VL-8B.</li>
+        <li>Reached <span class="metric">52.6% Pass@5</span> on unseen PHYRE tasks, beating a DQN expert (45.3%) and Gemini-3.1-Pro (50.9%). It transfers zero-shot to Virtual Tool (<span class="metric">33.3% Pass@5</span> vs. 27.8% for Gemini-3.1-Flash) and raises CRAFT VQA accuracy from 38.34% to <span class="metric">46.06%</span>.</li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-head"><h3>UC Irvine System Test Lab</h3><span class="date">Jun 2026 – Aug 2026</span></div>
+      <div class="who">Advisor: <a href="https://ics.uci.edu/~harris/">Prof. Ian Harris</a> · University of California, Irvine</div>
+      <ul>
+        <li>Proposed and led an independent project using activation engineering to study and reduce hallucination in VLMs (Qwen2.5-VL-7B, Qwen3-VL-8B).</li>
+        <li>Showed that when visual evidence is weak or noisy, VLMs fall back on language priors from pretraining instead of the image content.</li>
+        <li>Steered internal activations and suppressed attention to commonsense-association tokens, improving Qwen3-VL-8B on the CDH-Bench counterfactual split from 61.9% to <span class="metric">65.2%</span> on clear images and from 44.8% to <span class="metric">51.8%</span> on noisy ones.</li>
+      </ul>
+    </div>
+
+    <div class="exp">
+      <div class="exp-head"><h3>NTU Robot Learning Lab</h3><span class="date">Aug 2024 – Aug 2025</span></div>
+      <div class="who">Advisor: <a href="https://shaohua0116.github.io">Prof. Shao-Hua Sun</a> · National Taiwan University</div>
+      <ul>
+        <li>Studied imitation learning in POMDPs, where limited observations and the information gap between fully observable experts and partially observable agents hurt decision-making and exploration.</li>
+        <li>Built a memory-augmented behavior cloning framework (LSTM, Transformer, and frame-stacking encoders) that reached a <span class="metric">100% success rate</span> on MiniGrid Memory, vs. about 50% for a single-state baseline. Frame stacking converged fastest (100 epochs, vs. 200 for Transformer and about 1,000 for LSTM).</li>
+        <li>Compared three exploration strategies (online PPO fine-tuning, GAIL-based history imitation, adaptive expert data collection). None beat online RL, but all three recovered task-critical states missing from the expert demonstrations.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =================== EDUCATION & WORK =================== -->
+  <section id="experience">
+    <h2>Education &amp; Work</h2>
     <div class="resume">
       <div>
         <h3 class="col">Education</h3>
         <div class="item">
-          <h4>Ph.D. in Computer Science</h4>
-          <span class="date">2025 – Present</span>
-          <p><em>Your University</em></p>
-          <p>Advisor: Prof. Advisor Name</p>
-        </div>
-        <div class="item">
-          <h4>M.S. in Your Field</h4>
-          <span class="date">2023 – 2025</span>
-          <p><em>Previous University</em> · GPA 4.xx/4.30</p>
-        </div>
-        <div class="item">
-          <h4>B.S. in Your Field</h4>
-          <span class="date">2019 – 2023</span>
-          <p><em>Previous University</em> · GPA 4.xx/4.30, Rank x/xxx</p>
-        </div>
-
-        <h3 class="col" style="margin-top:12px">Teaching</h3>
-        <div class="item">
-          <h4>Teaching Assistant</h4>
-          <span class="date">Fall 2023, Fall 2024</span>
-          <p>Course Name (Prof. Name)</p>
+          <h4>B.S. in Electrical Engineering</h4>
+          <span class="date">Sep 2022 – Dec 2026 (expected)</span>
+          <p><em>National Taiwan University</em> · GPA 4.08/4.3</p>
+          <ul>
+            <li><b>CS coursework:</b> Deep Learning in Computer Vision, Reinforcement Learning, Embodied Vision, Computer Vision, Machine Learning, Data Structures, Algorithms, Programming Design</li>
+            <li><b>EE coursework:</b> Signals &amp; Systems, Probability and Statistics, Logic Design, Electronics</li>
+          </ul>
         </div>
 
         <h3 class="col" style="margin-top:12px">Honors &amp; Awards</h3>
         <div class="item">
-          <ul>
-            <li>Award or scholarship name, 2024</li>
-            <li>2nd Place, Competition Name, 2021</li>
-          </ul>
+          <h4>Academic Achievement Award</h4>
+          <span class="date">Spring 2025</span>
+          <p>Top 5% of the class, NTU EE</p>
         </div>
+
+        <h3 class="col" style="margin-top:12px">Skills</h3>
+        <dl class="skills">
+          <dt>Proficient</dt><dd>C/C++, Python/PyTorch, LoRA/GRPO fine-tuning, Unix, Git</dd>
+          <dt>Research</dt><dd>VLA/VLM reasoning, 4D scene reconstruction &amp; understanding, robotics, world models</dd>
+          <dt>Languages</dt><dd>English (TOEFL iBT 5.0/6.0), Chinese (native)</dd>
+        </dl>
       </div>
 
       <div>
-        <h3 class="col">Experience</h3>
+        <h3 class="col">Work Experience</h3>
         <div class="item">
-          <h4>Research Intern</h4>
-          <span class="date">2026.06 – Present</span>
-          <p><em>Company / Lab, City</em></p>
-          <ul><li>What you worked on, in one line.</li><li>Mentor: Name</li></ul>
+          <h4>Teaching Assistant</h4>
+          <span class="date">Sep 2025 – Dec 2025</span>
+          <p><em>Deep Learning in Computer Vision, NTU</em></p>
+          <ul>
+            <li>Designed assignments on how network architecture affects image classification performance.</li>
+            <li>Guided students through a final project on fine-tuning VLMs for 3D spatial reasoning and VQA.</li>
+          </ul>
         </div>
         <div class="item">
-          <h4>Research Assistant</h4>
-          <span class="date">2023 – 2025</span>
-          <p><em>Lab Name, Previous University</em></p>
-          <ul><li>Research topic / outcome.</li></ul>
+          <h4>Data Science Team Intern</h4>
+          <span class="date">Jun 2025 – Sep 2025</span>
+          <p><em>Lasertec Corporation</em></p>
+          <ul>
+            <li>Standard CNNs failed on highly imbalanced data (5% defect rate) and missed many defects.</li>
+            <li>Built a hybrid anomaly-detection pipeline for EUV-patterned masks: image gradient fields to enhance defect features, then a fine-tuned CNN classifier.</li>
+            <li>Achieved <span class="metric">80.6% defect recall</span> while retaining <span class="metric">99.5%</span> of normal samples.</li>
+          </ul>
         </div>
         <div class="item">
-          <h4>Engineering Intern</h4>
-          <span class="date">2022.07 – 2022.08</span>
-          <p><em>Company Name</em></p>
-          <ul><li>What you built.</li></ul>
+          <h4>Raspberry Pi Group Member</h4>
+          <span class="date">Spring 2024</span>
+          <p><em>NTUEE Light Dance</em></p>
+          <ul>
+            <li>Designed and optimized a light control system running on Raspberry Pi, and verified software–hardware compatibility.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -272,41 +297,31 @@
   <section id="projects">
     <h2>Projects</h2>
     <div class="grid">
-      <!-- ✏️ Copy this <div class="proj"> block once per project -->
       <div class="proj">
-        <div class="thumb"><img src="images/proj1.png" alt="Screenshot of Project One" onerror="this.remove()"></div>
         <div class="body">
-          <h3>Project One</h3>
-          <div class="sub">Course Name · Fall 2024</div>
-          <span class="badge">🏆 Rank 1 / 50</span>
-          <p class="sub">One or two sentences describing the project and what's interesting about it.</p>
-          <div class="links"><a href="#">Code</a><a href="#">Report</a></div>
+          <h3>MotionPrior SC-GS: 4D Reconstruction from Generative Video</h3>
+          <div class="sub">Embodied Vision · Final Project · Spring 2026</div>
+          <ul>
+            <li>Structure–motion decoupled 4D Gaussian Splatting with part-rigid SE(3) transforms and Linear Blend Skinning, robust to noisy generative multi-view supervision.</li>
+            <li><span class="metric">20.64 dB PSNR</span> with only 885K parameters, vs. 11.89 dB for a 16M-parameter deformation MLP. 95th-percentile Gaussian anisotropy dropped from 1,727 to 64.</li>
+          </ul>
         </div>
       </div>
       <div class="proj">
-        <div class="thumb"><img src="images/proj2.png" alt="Screenshot of Project Two" onerror="this.remove()"></div>
         <div class="body">
-          <h3>Project Two</h3>
-          <div class="sub">Competition Name 2023</div>
-          <span class="badge">🥈 2nd Place</span>
-          <p class="sub">Short description.</p>
-          <div class="links"><a href="#">Video</a><a href="#">Paper</a></div>
-        </div>
-      </div>
-      <div class="proj">
-        <div class="thumb"><img src="images/proj3.png" alt="Screenshot of Project Three" onerror="this.remove()"></div>
-        <div class="body">
-          <h3>Project Three</h3>
-          <div class="sub">Side project</div>
-          <p class="sub">Short description.</p>
-          <div class="links"><a href="#">Code</a><a href="#">Demo</a></div>
+          <h3>Multimodal Perception of Corner Cases in Autonomous Driving</h3>
+          <div class="sub">Deep Learning in Computer Vision · Final Project · Fall 2024</div>
+          <ul>
+            <li>Pipeline combining Grounding DINO, Depth Anything, task-specific object filtering, and RAG to improve LLaVA-1.5-7B's understanding of driving corner cases.</li>
+            <li>LLM-judge score rose from 3.276 (zero-shot) to <span class="metric">4.727 (+44.3%)</span> with the pipeline plus LoRA, beating LoRA alone (4.091).</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>© 2026 Your Name · Hosted on GitHub Pages</footer>
+<footer>© 2026 Han-Jun Ko · Hosted on GitHub Pages</footer>
 
 <script>
   // Highlight the nav link for the section in view; close mobile menu on click
