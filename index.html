@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ✏️ EDIT: your name + a one-line description (shows in Google results & link previews) -->
+  <title>Your Name</title>
+  <meta name="description" content="Your Name — PhD student / researcher working on ...">
+  <meta property="og:title" content="Your Name">
+  <meta property="og:description" content="Personal website of Your Name">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f8fa; --card:#fff; --text:#272829; --muted:#5f6670; --line:#e6e8ec;
+      --side:#0f1a2b; --side-text:#c9d1dc; --accent:#149ddd; --accent-soft:#e8f5fc;
+      --radius:12px; --side-w:290px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#9aa4af; --line:#262d36;
+             --side:#080c12; --accent-soft:#10263a; }
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* ---------- Sidebar ---------- */
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--side-w);background:var(--side);color:var(--side-text);
+      padding:36px 22px;display:flex;flex-direction:column;align-items:center;overflow-y:auto;z-index:20;transition:transform .3s}
+    .avatar{width:132px;height:132px;border-radius:50%;object-fit:cover;border:6px solid #2c2f3f;background:#2c2f3f}
+    .sidebar h1{font-family:"Source Serif 4",serif;color:#fff;font-size:1.45rem;margin:14px 0 2px;text-align:center}
+    .sidebar .role{font-size:.85rem;opacity:.8;text-align:center}
+    .socials{display:flex;gap:8px;margin:18px 0 26px;flex-wrap:wrap;justify-content:center}
+    .socials a{width:36px;height:36px;border-radius:50%;background:#212431;display:grid;place-items:center;color:#fff;transition:background .2s}
+    .socials a:hover{background:var(--accent);text-decoration:none}
+    .socials svg{width:17px;height:17px;fill:currentColor}
+    nav{width:100%}
+    nav a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;color:var(--side-text);font-weight:500;font-size:.95rem}
+    nav a:hover,nav a.active{color:#fff;background:#1b2840;text-decoration:none}
+    nav a.active::before{background:var(--accent)}
+    nav a::before{content:"";width:6px;height:6px;border-radius:50%;background:#45506a}
+    .side-foot{margin-top:auto;padding-top:24px;font-size:.75rem;opacity:.55;text-align:center}
+    .menu-btn{display:none;position:fixed;top:14px;right:14px;z-index:30;width:42px;height:42px;border:0;border-radius:50%;
+      background:var(--accent);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+
+    /* ---------- Main ---------- */
+    main{margin-left:var(--side-w);padding:56px clamp(20px,5vw,72px);max-width:calc(1060px + var(--side-w))}
+    section{padding:28px 0 48px;scroll-margin-top:16px}
+    h2{font-family:"Source Serif 4",serif;font-size:1.9rem;margin-bottom:22px;position:relative;padding-bottom:12px}
+    h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:3px;background:var(--accent);border-radius:2px}
+    h3{font-size:1.1rem;margin-bottom:6px}
+    p{margin-bottom:12px}
+
+    .hero{display:grid;grid-template-columns:1fr;gap:12px}
+    .tagline{font-family:"Source Serif 4",serif;font-size:1.35rem;color:var(--muted);font-style:italic;margin:6px 0 18px;
+      border-left:3px solid var(--accent);padding-left:14px}
+    .news{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-top:18px}
+    .news li{list-style:none;padding:6px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}
+    .news li:last-child{border:0}
+    .news time{color:var(--accent);font-weight:600;font-size:.88rem;white-space:nowrap;min-width:74px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .tag{background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:500}
+
+    /* Publications */
+    .pub{display:grid;grid-template-columns:220px 1fr;gap:22px;background:var(--card);border:1px solid var(--line);
+      border-radius:var(--radius);padding:18px;margin-bottom:18px;transition:box-shadow .2s,transform .2s}
+    .pub:hover{box-shadow:0 8px 28px rgba(0,0,0,.07);transform:translateY(-2px)}
+    .thumb{position:relative;width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#d9eefa,#eef2f7)}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .venue{position:absolute;top:8px;left:8px;background:var(--side);color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:5px;letter-spacing:.02em}
+    .pub .authors{color:var(--muted);font-size:.92rem;margin-bottom:4px}
+    .pub .authors b{color:var(--text)}
+    .pub .meta{font-size:.9rem;font-style:italic;color:var(--muted);margin-bottom:10px}
+    .links{display:flex;flex-wrap:wrap;gap:8px}
+    .links a{border:1px solid var(--line);padding:3px 11px;border-radius:6px;font-size:.82rem;font-weight:500;color:var(--text)}
+    .links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+    /* Resume timeline */
+    .resume{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+    .resume h3.col{font-family:"Source Serif 4",serif;font-size:1.3rem;margin:4px 0 16px}
+    .item{border-left:2px solid var(--accent);padding:0 0 22px 20px;position:relative}
+    .item::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+    .item h4{font-size:1rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
+    .date{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:4px;margin-bottom:6px}
+    .item p,.item li{font-size:.93rem;color:var(--muted)}
+    .item ul{padding-left:18px}
+
+    /* Projects */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+    .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+    .proj:hover{box-shadow:0 8px 28px rgba(0,0,0,.07);transform:translateY(-2px)}
+    .proj .thumb{border-radius:0}
+    .proj .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .proj .sub{font-size:.85rem;color:var(--muted)}
+    .badge{align-self:flex-start;background:#fff4e0;color:#b26a00;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:5px}
+    .proj .links{margin-top:auto;padding-top:8px}
+
+    footer{margin-left:var(--side-w);padding:24px clamp(20px,5vw,72px) 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+    @media (max-width:1000px){
+      .sidebar{transform:translateX(-100%)} .sidebar.open{transform:none}
+      .menu-btn{display:block} main,footer{margin-left:0}
+      .resume{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){ .pub{grid-template-columns:1fr} main{padding-top:64px} }
+  </style>
+</head>
+<body>
+
+<button class="menu-btn" aria-label="Toggle menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<!-- =================== SIDEBAR =================== -->
+<aside class="sidebar">
+  <!-- ✏️ EDIT: put your photo at images/profile.jpg -->
+  <img class="avatar" src="images/profile.jpg" alt="Portrait of Your Name" onerror="this.src='https://api.dicebear.com/9.x/initials/svg?seed=YN&backgroundColor=149ddd'">
+  <h1>Your Name</h1>
+  <div class="role">PhD Student · Your University</div>
+
+  <!-- ✏️ EDIT: your links (delete any you don't need) -->
+  <div class="socials">
+    <a href="https://github.com/your-username" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a href="https://www.linkedin.com/in/your-id" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    <a href="https://scholar.google.com/citations?user=XXXX" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.8 3.9A7 7 0 0 1 12 10a7 7 0 0 1 7.2 3.4L24 9.5 12 0z"/></svg></a>
+    <a href="files/CV.pdf" title="CV" aria-label="CV"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg></a>
+    <a href="mailto:you@example.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+  </div>
+
+  <nav>
+    <a href="#about" class="active">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#resume">Resume</a>
+    <a href="#projects">Projects</a>
+  </nav>
+  <div class="side-foot">Last updated: Nov 2026</div>
+</aside>
+
+<main>
+  <!-- =================== ABOUT =================== -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="hero">
+      <p class="tagline">“A one-line statement of what drives your research.”</p>
+      <!-- ✏️ EDIT: your bio -->
+      <p>Hi! I'm <b>Your Name</b>, a PhD student in Computer Science at <a href="#">Your University</a>, advised by <a href="#">Prof. Advisor Name</a>. My research focuses on <b>topic A</b> and <b>topic B</b>, with the goal of ...</p>
+      <p>Previously, I received my M.S. / B.S. from <a href="#">Previous University</a>, where I worked with <a href="#">Prof. Name</a> on ... I have also interned at <a href="#">Company / Lab</a>.</p>
+      <p><b>I'm always open to collaborations — feel free to reach out by email!</b></p>
+
+      <h3 style="margin-top:10px">Research Interests</h3>
+      <div class="tags">
+        <span class="tag">Multimodal LLMs</span>
+        <span class="tag">Video Understanding</span>
+        <span class="tag">Robot Learning</span>
+        <span class="tag">Diffusion Models</span>
+        <span class="tag">Continual Learning</span>
+      </div>
+
+      <div class="news">
+        <h3>News</h3>
+        <ul>
+          <li><time>2026.09</time><span>One paper accepted to <b>Conference 2026</b>! 🎉</span></li>
+          <li><time>2026.06</time><span>Started an internship at <b>Company</b>.</span></li>
+          <li><time>2025.08</time><span>Joined <b>Your University</b> as a PhD student.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PUBLICATIONS =================== -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:18px">* equal contribution</p>
+
+    <!-- ✏️ Copy this <article> block once per paper. Thumbnails go in images/ -->
+    <article class="pub">
+      <div class="thumb"><img src="images/pub1.png" alt="Overview figure of Paper Title One" onerror="this.remove()"><span class="venue">NeurIPS 2026</span></div>
+      <div>
+        <h3>Paper Title One: A Descriptive Subtitle</h3>
+        <div class="authors"><b>Your Name</b>*, Coauthor A*, Coauthor B, Advisor Name</div>
+        <div class="meta">Conference on Neural Information Processing Systems (NeurIPS), 2026</div>
+        <div class="links"><a href="#">Project Page</a><a href="#">arXiv</a><a href="#">Code</a><a href="#">BibTeX</a></div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="thumb"><img src="images/pub2.png" alt="Overview figure of Paper Title Two" onerror="this.remove()"><span class="venue">CVPR 2026</span></div>
+      <div>
+        <h3>Paper Title Two</h3>
+        <div class="authors">Coauthor A, <b>Your Name</b>, Advisor Name</div>
+        <div class="meta">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</div>
+        <div class="links"><a href="#">Project Page</a><a href="#">arXiv</a><a href="#">Code</a></div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="thumb"><img src="images/pub3.png" alt="Overview figure of Paper Title Three" onerror="this.remove()"><span class="venue">Preprint</span></div>
+      <div>
+        <h3>Paper Title Three</h3>
+        <div class="authors"><b>Your Name</b>, Coauthor A</div>
+        <div class="meta">Under review, 2026</div>
+        <div class="links"><a href="#">arXiv</a><a href="#">OpenReview</a></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- =================== RESUME =================== -->
+  <section id="resume">
+    <h2>Resume</h2>
+    <div class="resume">
+      <div>
+        <h3 class="col">Education</h3>
+        <div class="item">
+          <h4>Ph.D. in Computer Science</h4>
+          <span class="date">2025 – Present</span>
+          <p><em>Your University</em></p>
+          <p>Advisor: Prof. Advisor Name</p>
+        </div>
+        <div class="item">
+          <h4>M.S. in Your Field</h4>
+          <span class="date">2023 – 2025</span>
+          <p><em>Previous University</em> · GPA 4.xx/4.30</p>
+        </div>
+        <div class="item">
+          <h4>B.S. in Your Field</h4>
+          <span class="date">2019 – 2023</span>
+          <p><em>Previous University</em> · GPA 4.xx/4.30, Rank x/xxx</p>
+        </div>
+
+        <h3 class="col" style="margin-top:12px">Teaching</h3>
+        <div class="item">
+          <h4>Teaching Assistant</h4>
+          <span class="date">Fall 2023, Fall 2024</span>
+          <p>Course Name (Prof. Name)</p>
+        </div>
+
+        <h3 class="col" style="margin-top:12px">Honors &amp; Awards</h3>
+        <div class="item">
+          <ul>
+            <li>Award or scholarship name, 2024</li>
+            <li>2nd Place, Competition Name, 2021</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="col">Experience</h3>
+        <div class="item">
+          <h4>Research Intern</h4>
+          <span class="date">2026.06 – Present</span>
+          <p><em>Company / Lab, City</em></p>
+          <ul><li>What you worked on, in one line.</li><li>Mentor: Name</li></ul>
+        </div>
+        <div class="item">
+          <h4>Research Assistant</h4>
+          <span class="date">2023 – 2025</span>
+          <p><em>Lab Name, Previous University</em></p>
+          <ul><li>Research topic / outcome.</li></ul>
+        </div>
+        <div class="item">
+          <h4>Engineering Intern</h4>
+          <span class="date">2022.07 – 2022.08</span>
+          <p><em>Company Name</em></p>
+          <ul><li>What you built.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PROJECTS =================== -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <!-- ✏️ Copy this <div class="proj"> block once per project -->
+      <div class="proj">
+        <div class="thumb"><img src="images/proj1.png" alt="Screenshot of Project One" onerror="this.remove()"></div>
+        <div class="body">
+          <h3>Project One</h3>
+          <div class="sub">Course Name · Fall 2024</div>
+          <span class="badge">🏆 Rank 1 / 50</span>
+          <p class="sub">One or two sentences describing the project and what's interesting about it.</p>
+          <div class="links"><a href="#">Code</a><a href="#">Report</a></div>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="thumb"><img src="images/proj2.png" alt="Screenshot of Project Two" onerror="this.remove()"></div>
+        <div class="body">
+          <h3>Project Two</h3>
+          <div class="sub">Competition Name 2023</div>
+          <span class="badge">🥈 2nd Place</span>
+          <p class="sub">Short description.</p>
+          <div class="links"><a href="#">Video</a><a href="#">Paper</a></div>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="thumb"><img src="images/proj3.png" alt="Screenshot of Project Three" onerror="this.remove()"></div>
+        <div class="body">
+          <h3>Project Three</h3>
+          <div class="sub">Side project</div>
+          <p class="sub">Short description.</p>
+          <div class="links"><a href="#">Code</a><a href="#">Demo</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Your Name · Hosted on GitHub Pages</footer>
+
+<script>
+  // Highlight the nav link for the section in view; close mobile menu on click
+  const links=[...document.querySelectorAll('nav a')];
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}
+  }),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section').forEach(s=>obs.observe(s));
+  links.forEach(l=>l.addEventListener('click',()=>document.querySelector('.sidebar').classList.remove('open')));
+</script>
+</body>
+</html>
